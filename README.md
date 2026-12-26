@@ -1,5 +1,20 @@
 # Which MLB teams would face the biggest payroll changes?
 
+## Reproduce the full workflow
+
+[Original logo infographic script](logo-chart.R) · [Editable scenario model](analysis.R) · [Abbreviation chart](chart.R)
+
+Install ggplot2, png, ragg, jsonlite and systemfonts. Run these commands in the repository directory:
+
+    Rscript logo-chart.R
+    Rscript analysis.R
+    Rscript chart.R
+    quarto render report.qmd --to html
+
+The archived ggplot2 and grid script contains the original embedded team marks, colors, label positions and payroll snapshot. It produces rebuilt-infographic.png without downloading assets. The headline font falls back to sans if Impact is unavailable. The published image was reproduced byte for byte on the original Mac. For alternative assumptions use scenario() in analysis.R. The logo chart is a frozen snapshot and includes fixed annotations. Team marks belong to their owners and are credited below.
+
+## Project overview
+
 **Brendan Peery** · Sports analytics · R, ggplot2 and Quarto
 
 **Twenty of 30 teams fell outside the proposed range** when I applied the November 2026 proposal to a snapshot of 2026 competitive balance tax payrolls. The Dodgers had the largest dollar gap at $174.9 million above the cap. The Marlins faced the largest proportional change. Closing their $95.8 million gap would more than double their $84.4 million payroll.
