@@ -2,7 +2,7 @@
 options(warn=1)
 if (is.na(getOption("repos")["CRAN"]) || !nzchar(getOption("repos")["CRAN"]) || getOption("repos")["CRAN"] == "@CRAN@")
   options(repos=c(CRAN="https://cloud.r-project.org"))
-inputs <- c("report.qmd", "analysis.R", "payroll.csv", "chart.R", "logo-chart.R")
+inputs <- c("reports/report.qmd", "scripts/analysis.R", "data/payroll.csv", "scripts/chart.R", "scripts/logo-chart.R")
 stopifnot(all(file.exists(c(inputs, "renv.lock"))))
 quarto <- Sys.which("quarto")
 if (!nzchar(quarto)) {
@@ -35,12 +35,18 @@ Sys.setenv(R_LIBS=paste(.libPaths(),collapse=.Platform$path.sep))
 Sys.unsetenv(c("HOUSING_PRIVATE_DIR","MLB_ORIGINAL"))
 # A new directory prevents stale charts or reports from passing the checks.
 out <- tempfile("run-",tmpdir=getwd())
-stopifnot(dir.create(out), all(file.copy(inputs,out)))
+stopifnot(dir.create(out))
+for (input in inputs) {
+  dir.create(file.path(out, dirname(input)), recursive=TRUE, showWarnings=FALSE)
+  stopifnot(file.copy(input, file.path(out, input)))
+}
+stopifnot(dir.create(file.path(out, "figures")))
 setwd(out)
-source("analysis.R")
-stopifnot(sum(full$change != 0) == 20, all(round(comparison[,"net"],2) == c(149.80,-66.44)))
-source("chart.R")
-source("logo-chart.R")
+source("scripts/analysis.R")
+stopifnot(nrow(clubs) == 30, sum(full$change > 0) == 12,
+          sum(full$change < 0) == 8, sum(full$change != 0) == 20, all(round(comparison[,"net"],2) == c(149.80,-66.44)))
+source("scripts/chart.R")
+source("scripts/logo-chart.R")
 for (doc in grep("[.]qmd$",inputs,value=TRUE)) {
   status <- system2(quarto,c("render",doc,"--to","html"))
   html <- sub("[.]qmd$",".html",doc)
@@ -48,7 +54,7 @@ for (doc in grep("[.]qmd$",inputs,value=TRUE)) {
             !any(grepl('class="cell-output-error',readLines(html,warn=FALSE),fixed=TRUE)))
 }
 
-plots <- c("comparison.png", "rebuilt-infographic.png")
+plots <- c("figures/comparison.png", "figures/rebuilt-infographic.png")
 stopifnot(all(file.exists(plots)), all(file.size(plots)>0))
 writeLines(capture.output(sessionInfo()),"session-info.txt")
 cat("Published results verified. Reports and figures are in ",getwd(),"\n",sep="")

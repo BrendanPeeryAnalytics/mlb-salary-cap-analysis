@@ -1,5 +1,5 @@
 # USD millions. Inputs are the published one-decimal snapshot.
-clubs <- read.csv("payroll.csv",stringsAsFactors=FALSE)
+clubs <- read.csv("data/payroll.csv",stringsAsFactors=FALSE)
 stopifnot(nrow(clubs)==30,!anyNA(clubs),!anyDuplicated(clubs$abbr),
           !anyDuplicated(clubs$team),all(clubs$payroll>0))
 scenario <- function(floor_m=180.2,cap_m=258.2,data=clubs) {

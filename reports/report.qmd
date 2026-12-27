@@ -8,15 +8,20 @@ execute:
 ---
 
 ```{r}
+#| include: false
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
 #| output: false
-source("analysis.R")
+source("scripts/analysis.R")
 ```
 
 ## How many teams fall outside the range?
 
 Eight teams exceeded the proposed cap of $258.2 million and twelve fell short of the full $180.2 million floor. Ten were inside the range.
 
-![Team payrolls and gaps in millions of dollars](comparison.png)
+![Team payrolls and gaps in millions of dollars](../figures/comparison.png)
 
 ## Two ways to evaluate the floor
 

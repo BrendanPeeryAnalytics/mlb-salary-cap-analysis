@@ -1,0 +1,25 @@
+# Run outputs and local caches
+/run-*/
+.quarto/
+*_cache/
+*_files/
+reports/*.html
+figures/rebuilt-infographic.png
+renv/library/
+renv/staging/
+
+# R and editor session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.DS_Store
+*.tmp
+*.swp
+*~
+
+# Local private material
+.env
+.env.*
+!.env.example
+/private/

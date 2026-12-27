@@ -17,7 +17,7 @@ library(grid)
 
 salary_floor <- 180.2
 salary_cap <- 258.2
-output_file <- file.path(getwd(), "rebuilt-infographic.png")
+output_file <- file.path(getwd(), "figures", "rebuilt-infographic.png")
 # A darker team shade improves contrast for teams with bright primary colors.
 teams <- read.csv(text="abbr,key,team,payroll,color
 LAD,lad,Dodgers,433.1,#005A9C

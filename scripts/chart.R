@@ -1,7 +1,7 @@
 # Portable version of the original class graphic using team abbreviations.
 library(ggplot2)
 library(grid)
-source("analysis.R")
+source("scripts/analysis.R")
 salary_floor <- 180.2
 salary_cap <- 258.2
 teams <- full[order(-full$payroll),]
@@ -73,5 +73,5 @@ draw_chart <- function() {
   invisible(p)
 }
 
-ragg::agg_png("comparison.png",width=3840,height=2160,res=192,background=paper)
+ragg::agg_png("figures/comparison.png",width=3840,height=2160,res=192,background=paper)
 tryCatch(draw_chart(),finally=dev.off())
